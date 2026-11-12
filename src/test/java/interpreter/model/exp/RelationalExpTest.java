@@ -15,7 +15,7 @@ class RelationalExpTest {
     private final MyDictionary<String, interpreter.model.value.IValue> emptySymTable = new MyDictionary<>();
 
     @Test
-    void allRelationalOperatorsEvaluateCorrectly() throws MyException {
+    void allRelationalOperatorsEvaluateCorrectly() throws ExpressionException {
         IExp three = new ValueExp(new IntValue(3));
         IExp five = new ValueExp(new IntValue(5));
         IExp fiveAgain = new ValueExp(new IntValue(5));
@@ -52,12 +52,10 @@ class RelationalExpTest {
         IExp stringExp = new ValueExp(new StringValue("abc"));
 
         // Primul operand nu este int
-        assertThrows(ExpressionException.class,
-                () -> new RelationalExp(Relop.LT, boolExp, intExp).eval(emptySymTable));
+        assertThrows(ExpressionException.class, () -> new RelationalExp(Relop.LT, boolExp, intExp).eval(emptySymTable));
 
         // Al doilea operand nu este int
-        assertThrows(ExpressionException.class,
-                () -> new RelationalExp(Relop.EQ, intExp, stringExp).eval(emptySymTable));
+        assertThrows(ExpressionException.class, () -> new RelationalExp(Relop.EQ, intExp, stringExp).eval(emptySymTable));
     }
 
     @Test
