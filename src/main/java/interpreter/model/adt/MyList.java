@@ -11,6 +11,7 @@ public class MyList<T> implements IList<T> {
     public void add(T v) {
         list.add(v);
     }
+
     @Override
     public T get(int index) throws ADTException {
         if (index < 0 || index >= list.size()) {
@@ -18,10 +19,17 @@ public class MyList<T> implements IList<T> {
         }
         return list.get(index);
     }
+
     @Override
     public int size() {
         return list.size();
     }
+
+    @Override
+    public List<T> toList() {
+        return List.copyOf(list);
+    }
+
     @Override
     public String toString() {
         return list.toString();

@@ -44,7 +44,7 @@ public class TextMenu {
 
     private void runProgram(interpreter.model.stmt.IStmt program) {
         try {
-            PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), program);
+            PrgState state = PrgState.of(program);
             Repository repo = new Repository(state);
             Controller controller = new Controller(repo, true);
 

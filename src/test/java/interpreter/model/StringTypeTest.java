@@ -16,12 +16,7 @@ class StringTypeTest {
 
     @Test
     void stringVariableGetsEmptyStringAsDefaultValue() throws MyException {
-        PrgState state = new PrgState(
-                new MyStack<>(),
-                new MyDictionary<>(),
-                new MyList<>(),
-                new NopStmt()
-        );
+        PrgState state = PrgState.of(new NopStmt());
 
         new VarDeclStmt("s", new StringType()).execute(state);
 

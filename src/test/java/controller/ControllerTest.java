@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class ControllerTest {
 
     private static PrgState run(IStmt program) throws MyException {
-        PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), program);
+        PrgState state = PrgState.of(program);
         interpreter.controller.Controller controller = new interpreter.controller.Controller(new Repository(state), false); // display off
         controller.allStep();
         return state;
@@ -31,7 +31,7 @@ class ControllerTest {
 
     @Test
     void oneStepOnEmptyStackThrows() {
-        PrgState state = new PrgState(new MyStack<>(), new MyDictionary<>(), new MyList<>(), Examples.EX1);
+        PrgState state = PrgState.of(Examples.EX1);
         interpreter.controller.Controller controller = new interpreter.controller.Controller(new Repository(state), false);
 
         while (!state.getExeStack().isEmpty()) {
