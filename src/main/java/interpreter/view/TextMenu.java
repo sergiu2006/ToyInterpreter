@@ -34,7 +34,7 @@ public class TextMenu {
     }
 
     private void printMenu() {
-        System.out.println("\nMeniu");
+        System.out.println("\nMenu");
         System.out.println("1 : Run Ex1 (int v; v=2; print(v))");
         System.out.println("2 : Run Ex2 (int a; int b; a=2+3*5; b=a+1; print(b))");
         System.out.println("3 : Run Ex3 (bool a; int v; a=true; if a then v=2 else v=3; print(v))");
