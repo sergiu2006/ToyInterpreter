@@ -45,7 +45,7 @@ public class TextMenu {
     private void runProgram(interpreter.model.stmt.IStmt program) {
         try {
             PrgState state = PrgState.of(program);
-            Repository repo = new Repository(state);
+            Repository repo = new Repository(state, "log_temp.txt");
             Controller controller = new Controller(repo, true);
 
             controller.allStep();
