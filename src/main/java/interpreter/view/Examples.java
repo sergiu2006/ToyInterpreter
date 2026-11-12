@@ -11,6 +11,14 @@ import interpreter.model.type.IntType;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IntValue;
 
+import interpreter.model.exp.RelationalExp;
+import interpreter.model.exp.Relop;
+import interpreter.model.stmt.CloseRFileStmt;
+import interpreter.model.stmt.OpenRFileStmt;
+import interpreter.model.stmt.ReadFileStmt;
+import interpreter.model.type.StringType;
+import interpreter.model.value.StringValue;
+
 public class Examples {
     public static IStmt EX1 = new CompStmt(
             new VarDeclStmt("v", new IntType()),
@@ -50,4 +58,27 @@ public class Examples {
                     )
             )
     );
+    public static IStmt fileExample(String fileName) {
+        return new CompStmt(new VarDeclStmt("varf", new StringType()),
+                new CompStmt(new AssignStmt("varf", new ValueExp(new StringValue(fileName))),
+                        new CompStmt(new OpenRFileStmt(new VarExp("varf")),
+                                new CompStmt(new VarDeclStmt("varc", new IntType()),
+                                        new CompStmt(new ReadFileStmt(new VarExp("varf"), "varc"),
+                                                new CompStmt(new PrintStmt(new VarExp("varc")),
+                                                        new CompStmt(new ReadFileStmt(new VarExp("varf"), "varc"),
+                                                                new CompStmt(new PrintStmt(new VarExp("varc")),
+                                                                        new CloseRFileStmt(new VarExp("varf"))))))))));
+    }
+
+    public static final IStmt EX4 = fileExample("test.in");
+
+    public static final IStmt EX5 = new CompStmt(new VarDeclStmt("a", new IntType()),
+            new CompStmt(new VarDeclStmt("b", new IntType()),
+                    new CompStmt(new AssignStmt("a", new ValueExp(new IntValue(5))),
+                            new CompStmt(new AssignStmt("b", new ValueExp(new IntValue(7))),
+                                    new IfStmt(
+                                            new RelationalExp(Relop.LT, new VarExp("a"), new VarExp("b")),
+                                            new PrintStmt(new VarExp("a")),
+                                            new PrintStmt(new VarExp("b"))
+                                    )))));
 }

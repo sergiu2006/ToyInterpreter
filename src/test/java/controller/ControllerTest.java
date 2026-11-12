@@ -60,4 +60,35 @@ class ControllerTest {
         int d = log.indexOf("FileTable:");
         assertTrue(0 <= a && a < b && b < c && c < d);
     }
+    @Test
+    void fileExampleReadsBothNumbersAndClosesTheFile() throws Exception {
+        Path in = dir.resolve("test.in");
+        Files.writeString(in, "15\n50\n");
+
+        PrgState s = run(Examples.fileExample(in.toString()));
+
+        assertEquals(new IntValue(15), s.getOut().get(0));
+        assertEquals(new IntValue(50), s.getOut().get(1));
+        assertTrue(s.getFileTable().toMap().isEmpty());
+    }
+
+    @Test
+    void fileExampleWithEmptyFilePrintsZeros() throws Exception {
+        Path empty = dir.resolve("empty.in");
+        Files.writeString(empty, "");
+
+        PrgState s = run(Examples.fileExample(empty.toString()));
+
+        assertEquals(new IntValue(0), s.getOut().get(0));
+        assertEquals(new IntValue(0), s.getOut().get(1));
+        assertTrue(s.getFileTable().toMap().isEmpty());
+    }
+
+    @Test
+    void example5PrintsFive() throws MyException {
+        PrgState s = run(Examples.EX5);
+
+        assertEquals(1, s.getOut().size());
+        assertEquals(new IntValue(5), s.getOut().get(0));
+    }
 }
