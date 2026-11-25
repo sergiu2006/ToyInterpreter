@@ -1,21 +1,24 @@
 package interpreter.model.exp;
 
 import interpreter.exceptions.ExpressionException;
+import interpreter.exceptions.MyException;
 import interpreter.model.adt.IDictionary;
+import interpreter.model.adt.IHeap;
+import interpreter.model.type.IntType;
 import interpreter.model.value.IValue;
 import interpreter.model.value.IntValue;
-//import interpreter.model.exp.ArithOp;
 
-public record ArithExp(ArithOp op, IExp left, IExp right) implements IExp {
+public record ArithExp(ArithOp op, IExp e1, IExp e2) implements IExp {
     @Override
-    public IValue eval(IDictionary<String, IValue> symTable) throws ExpressionException {
-        IValue v1 = left.eval(symTable);
-        if (!v1.getType().equals(new interpreter.model.type.IntType())) {
-            throw new ExpressionException("first operand is not an integer");
+    public IValue eval(IDictionary<String, IValue> symTable, IHeap heap) throws MyException {
+        IValue v1 = e1.eval(symTable, heap);
+        if (!v1.getType().equals(new IntType())) {
+            throw new ExpressionException("First operand is not an integer");
         }
-        IValue v2 = right.eval(symTable);
-        if (!v2.getType().equals(new interpreter.model.type.IntType())) {
-            throw new ExpressionException("second operand is not an integer");
+
+        IValue v2 = e2.eval(symTable, heap);
+        if (!v2.getType().equals(new IntType())) {
+            throw new ExpressionException("Second operand is not an integer");
         }
 
         int n1 = ((IntValue) v1).val();
@@ -27,6 +30,9 @@ public record ArithExp(ArithOp op, IExp left, IExp right) implements IExp {
             case MUL -> new IntValue(n1 * n2);
             case DIV -> {
                 if (n2 == 0) throw new ExpressionException("division by zero");
+                if (n2 == 0) {
+                    throw new ExpressionException("Division by zero");
+                }
                 yield new IntValue(n1 / n2);
             }
         };
@@ -34,6 +40,6 @@ public record ArithExp(ArithOp op, IExp left, IExp right) implements IExp {
 
     @Override
     public String toString() {
-        return "(" + left + " " + op + " " + right + ")";
+        return e1 + " " + op + " " + e2;
     }
 }

@@ -10,7 +10,7 @@ public record PrintStmt(IExp exp) implements IStmt {
     public PrgState execute(PrgState state) throws StatementException {
         IValue val;
         try {
-            val = exp.eval(state.getSymTable());
+            val = exp.eval(state.getSymTable(), state.getHeap());
         } catch (Exception e) {
             throw new StatementException(e.getMessage());
         }

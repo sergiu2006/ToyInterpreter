@@ -12,7 +12,7 @@ public record IfStmt(IExp cond, IStmt thenS, IStmt elseS) implements IStmt {
     public PrgState execute(PrgState state) throws StatementException {
         IValue condVal;
         try {
-            condVal = cond.eval(state.getSymTable());
+            condVal = cond.eval(state.getSymTable(), state.getHeap());
         } catch (Exception e) {
             throw new StatementException(e.getMessage());
         }
