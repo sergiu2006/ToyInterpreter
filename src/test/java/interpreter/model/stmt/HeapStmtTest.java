@@ -23,7 +23,7 @@ class HeapStmtTest {
     @BeforeEach
     void setup() throws MyException {
         state = PrgState.of(new NopStmt());
-        new VarDeclStmt("v", new RefType(new IntType())).execute(state); // Ref int v;
+        new VarDeclStmt("v", new RefType(new IntType())).execute(state);
     }
 
     @Test
@@ -61,10 +61,8 @@ class HeapStmtTest {
 
     @Test
     void readHeapErrorCasesThrowExpressionException() {
-        // expresie care nu e referință
         assertThrows(ExpressionException.class,
                 () -> new ReadHeapExp(new ValueExp(new IntValue(5))).eval(state.getSymTable(), state.getHeap()));
-        // v are adresa 0 (null), care nu e în heap
         assertThrows(ExpressionException.class,
                 () -> new ReadHeapExp(new VarExp("v")).eval(state.getSymTable(), state.getHeap()));
     }
@@ -81,17 +79,17 @@ class HeapStmtTest {
     void writeHeapErrorCasesThrowStatementException() throws MyException {
         new VarDeclStmt("x", new IntType()).execute(state);
 
-        // variabilă nedeclarată
+
         assertThrows(StatementException.class,
                 () -> new WriteHeapStmt("missing", new ValueExp(new IntValue(1))).execute(state));
-        // variabilă care nu e referință
+
         assertThrows(StatementException.class,
                 () -> new WriteHeapStmt("x", new ValueExp(new IntValue(1))).execute(state));
-        // adresa 0 (v nu a fost alocat încă cu new)
+
         assertThrows(StatementException.class,
                 () -> new WriteHeapStmt("v", new ValueExp(new IntValue(1))).execute(state));
 
-        // alocăm v la adresa 1, apoi încercăm să scriem un bool în loc de int
+
         new NewStmt("v", new ValueExp(new IntValue(20))).execute(state);
         assertThrows(StatementException.class,
                 () -> new WriteHeapStmt("v", new ValueExp(new BoolValue(true))).execute(state));

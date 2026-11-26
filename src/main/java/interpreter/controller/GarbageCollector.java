@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
 public final class GarbageCollector {
     private GarbageCollector() {}
 
-    /** Adresele care apar direct în valorile RefValue din SymTable. */
+
     public static Set<Integer> getAddrFromSymTable(Collection<IValue> symTableValues) {
         return symTableValues.stream()
                 .filter(v -> v instanceof RefValue)
@@ -20,7 +20,7 @@ public final class GarbageCollector {
                 .collect(Collectors.toSet());
     }
 
-    /** UNSAFE: păstrează doar locațiile referite direct din SymTable. */
+
     public static Map<Integer, IValue> unsafeGarbageCollector(Set<Integer> symTableAddr,
                                                               Map<Integer, IValue> heap) {
         return heap.entrySet().stream()
@@ -28,7 +28,7 @@ public final class GarbageCollector {
                 .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
     }
 
-    /** Calculează toate adresele accesibile tranzitiv (din SymTable + lanțuri din Heap). */
+
     public static Set<Integer> reachableAddresses(Set<Integer> roots, Map<Integer, IValue> heap) {
         Set<Integer> reachable = new HashSet<>(roots);
         boolean changed;
@@ -44,7 +44,7 @@ public final class GarbageCollector {
         return reachable;
     }
 
-    /** SAFE: păstrează toate locațiile accesibile direct sau indirect prin Heap. */
+
     public static Map<Integer, IValue> safeGarbageCollector(Set<Integer> symTableAddr,
                                                             Map<Integer, IValue> heap) {
         Set<Integer> reachable = reachableAddresses(symTableAddr, heap);

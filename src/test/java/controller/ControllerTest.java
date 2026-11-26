@@ -10,6 +10,12 @@ import interpreter.view.Examples;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import interpreter.model.type.IntType;
+import interpreter.model.type.RefType;
+import interpreter.model.value.RefValue;
+import java.util.List;
+import java.util.Map;
+
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -91,5 +97,55 @@ class ControllerTest {
 
         assertEquals(1, s.getOut().size());
         assertEquals(new IntValue(5), s.getOut().get(0));
+    }
+
+    @Test
+    void example6AllocatesNestedReferencesAndPrintsThem() throws MyException {
+        PrgState s = run(Examples.EX6);
+
+        var expectedV = new RefValue(1, new IntType());
+        var expectedA = new RefValue(2, new RefType(new IntType()));
+
+        assertEquals(List.of(expectedV, expectedA), s.getOut().toList());
+        assertEquals(expectedV, s.getSymTable().lookup("v"));
+        assertEquals(expectedA, s.getSymTable().lookup("a"));
+        assertEquals(Map.of(1, new IntValue(20), 2, expectedV), s.getHeap().getContent());
+    }
+
+    @Test
+    void example7ReadsDirectAndNestedHeapValues() throws MyException {
+        PrgState s = run(Examples.EX7);
+
+        assertEquals(List.of(new IntValue(20), new IntValue(25)), s.getOut().toList());
+    }
+
+    @Test
+    void example8UpdatesHeapInPlace() throws MyException {
+        PrgState s = run(Examples.EX8);
+
+        assertEquals(List.of(new IntValue(20), new IntValue(35)), s.getOut().toList());
+        assertEquals(Map.of(1, new IntValue(30)), s.getHeap().getContent());
+    }
+
+    @Test
+    void example9KeepsIndirectlyReachableLocationAndPrintsTwenty() throws MyException {
+        PrgState s = run(Examples.EX9);
+
+        assertEquals(List.of(new IntValue(20)), s.getOut().toList());
+        assertEquals(3, s.getHeap().getContent().size());
+        assertEquals(new IntValue(20), s.getHeap().get(1));
+    }
+
+    @Test
+    void example10CountsDownFromFourToZero() throws MyException {
+        PrgState s = run(Examples.EX10);
+
+        assertEquals(List.of(
+                new IntValue(4),
+                new IntValue(3),
+                new IntValue(2),
+                new IntValue(1),
+                new IntValue(0)
+        ), s.getOut().toList());
     }
 }

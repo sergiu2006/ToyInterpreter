@@ -24,7 +24,7 @@ class WhileStmtTest {
     }
 
     private static IStmt countdownProgram(int startValue) {
-        // int v; v = startValue; (while (v > 0) (print(v); v = v - 1))
+
         return new CompStmt(new VarDeclStmt("v", new IntType()),
                 new CompStmt(new AssignStmt("v", new ValueExp(new IntValue(startValue))),
                         new WhileStmt(
