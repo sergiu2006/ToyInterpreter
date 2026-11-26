@@ -34,7 +34,11 @@ public class Controller {
         }
         while (!prg.getExeStack().isEmpty()) {
             oneStep(prg);
-            repo.logPrgStateExec();
+            repo.logPrgStateExec(); // starea imediat după execuția instrucțiunii (ÎNAINTE de GC)
+            prg.getHeap().setContent(GarbageCollector.safeGarbageCollector(
+                    GarbageCollector.getAddrFromSymTable(prg.getSymTable().toMap().values()),
+                    prg.getHeap().getContent()));
+            repo.logPrgStateExec(); // starea DUPĂ curățarea Heap-ului (DUPĂ GC)
             if (displayFlag) {
                 display(prg);
             }
