@@ -27,7 +27,7 @@ public class Controller {
         return crtStmt.execute(state);
     }
 */
-
+/*
     public PrgState oneStep(PrgState state) throws MyException {
         IStack<IStmt> stk = state.getExeStack();
         if (stk.isEmpty()) {
@@ -35,6 +35,10 @@ public class Controller {
         }
         IStmt crtStmt = stk.pop();
         crtStmt.execute(state);
+        return state;
+    }*/
+    public PrgState oneStep(PrgState state) throws MyException {
+        state.oneStep();
         return state;
     }
     public void allStep() throws MyException {
