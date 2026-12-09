@@ -1,14 +1,14 @@
 package interpreter.model.stmt;
 
 import interpreter.model.PrgState;
-
+import java.util.Optional;
 public record CompStmt(IStmt first, IStmt second) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) {
+    public Optional<PrgState> execute(PrgState state) {
         var exeStack = state.getExeStack();
         exeStack.push(second);
         exeStack.push(first);
-        return state;
+        return Optional.empty();
     }
 
     @Override

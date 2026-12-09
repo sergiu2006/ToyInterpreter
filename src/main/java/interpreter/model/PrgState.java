@@ -16,12 +16,7 @@ public class PrgState {
     private IHeap heap;
     private IStmt originalProgram;
 
-    public PrgState(IStack<IStmt> exeStack,
-                    IDictionary<String, IValue> symTable,
-                    IList<IValue> out,
-                    IDictionary<StringValue, BufferedReader> fileTable,
-                    IHeap heap,
-                    IStmt program) {
+    public PrgState(IStack<IStmt> exeStack, IDictionary<String, IValue> symTable, IList<IValue> out, IDictionary<StringValue, BufferedReader> fileTable, IHeap heap, IStmt program) {
         this.exeStack = exeStack;
         this.symTable = symTable;
         this.out = out;

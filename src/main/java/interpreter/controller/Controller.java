@@ -3,7 +3,8 @@ package interpreter.controller;
 import interpreter.exceptions.MyException;
 import interpreter.model.PrgState;
 import interpreter.repository.IRepository;
-
+import interpreter.model.stmt.IStmt;
+import interpreter.model.adt.IStack;
 public class Controller {
     private IRepository repo;
     private boolean displayFlag = false;
@@ -16,7 +17,7 @@ public class Controller {
     public void setDisplayFlag(boolean value) {
         this.displayFlag = value;
     }
-
+/*
     public PrgState oneStep(PrgState state) throws MyException {
         var stack = state.getExeStack();
         if (stack.isEmpty()) {
@@ -25,7 +26,17 @@ public class Controller {
         var crtStmt = stack.pop();
         return crtStmt.execute(state);
     }
+*/
 
+    public PrgState oneStep(PrgState state) throws MyException {
+        IStack<IStmt> stk = state.getExeStack();
+        if (stk.isEmpty()) {
+            throw new MyException("PrgState stack is empty");
+        }
+        IStmt crtStmt = stk.pop();
+        crtStmt.execute(state);
+        return state;
+    }
     public void allStep() throws MyException {
         PrgState prg = repo.getCrtPrg();
         repo.logPrgStateExec();
