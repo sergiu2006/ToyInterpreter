@@ -41,6 +41,7 @@ public class Controller {
         state.oneStep();
         return state;
     }
+    /*
     public void allStep() throws MyException {
         PrgState prg = repo.getCrtPrg();
         repo.logPrgStateExec();
@@ -54,6 +55,24 @@ public class Controller {
                     GarbageCollector.getAddrFromSymTable(prg.getSymTable().toMap().values()),
                     prg.getHeap().getContent()));
             repo.logPrgStateExec(); //starea dupa GC
+            if (displayFlag) {
+                display(prg);
+            }
+        }
+    }*/
+    public void allStep() throws MyException {
+        PrgState prg = repo.getPrgList().getFirst();
+        repo.logPrgStateExec(prg);
+        if (displayFlag) {
+            display(prg);
+        }
+        while (!prg.getExeStack().isEmpty()) {
+            oneStep(prg);
+            repo.logPrgStateExec(prg);
+            prg.getHeap().setContent(GarbageCollector.safeGarbageCollector(
+                    GarbageCollector.getAddrFromSymTable(prg.getSymTable().toMap().values()),
+                    prg.getHeap().getContent()));
+            repo.logPrgStateExec(prg);
             if (displayFlag) {
                 display(prg);
             }
